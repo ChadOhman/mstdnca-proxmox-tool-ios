@@ -50,6 +50,48 @@ struct LoginView: View {
                                 .submitLabel(.go)
                                 .onSubmit { Task { await viewModel.login() } }
                         }
+                        
+                        // Advanced Settings
+                        VStack(alignment: .leading, spacing: 12) {
+                            Divider()
+                                .padding(.horizontal, -8)
+                            
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("Advanced Settings")
+                                    .font(.subheadline)
+                                    .fontWeight(.medium)
+                                    .foregroundStyle(.primary)
+                                
+                                Toggle(isOn: $viewModel.allowInvalidSSL) {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("Use HTTP instead of HTTPS")
+                                            .font(.subheadline)
+                                        Text("For servers without valid SSL certificates")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                                .toggleStyle(.switch)
+                                
+                                if viewModel.allowInvalidSSL {
+                                    HStack(alignment: .top, spacing: 8) {
+                                        Image(systemName: "exclamationmark.triangle.fill")
+                                            .foregroundStyle(.orange)
+                                            .font(.caption)
+                                        Text("Warning: This uses unencrypted HTTP connections and may expose your credentials and data to security risks.")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                            .multilineTextAlignment(.leading)
+                                    }
+                                    .padding(.top, 4)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 8)
+                                    .background(.orange.opacity(0.1))
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                                }
+                            }
+                        }
+                        .padding(.top, 8)
                     }
 
                     // Error

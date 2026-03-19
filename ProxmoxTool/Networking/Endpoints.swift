@@ -13,12 +13,12 @@ enum Endpoint {
 
     // Guests
     case guests(page: Int, perPage: Int, tag: String?, status: String?, powerState: String?, search: String?)
-    case guestDetail(id: String)
-    case guestPower(id: String)
+    case guestDetail(id: StringOrInt)
+    case guestPower(id: StringOrInt)
 
     // Hosts
     case hosts
-    case hostDetail(id: String, live: Bool)
+    case hostDetail(id: StringOrInt, live: Bool)
 
     // Services
     case services
@@ -26,7 +26,7 @@ enum Endpoint {
     // Push
     case pushList
     case pushRegister
-    case pushDelete(id: String)
+    case pushDelete(id: StringOrInt)
 
     var path: String {
         switch self {

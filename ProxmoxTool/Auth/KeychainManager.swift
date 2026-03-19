@@ -7,6 +7,11 @@ enum KeychainKey: String {
     case serverURL    = "com.mstdn.ca.proxmoxtool.server_url"
 }
 
+// MARK: - User Preferences (stored in UserDefaults)
+enum UserDefaultsKey: String {
+    case allowInvalidSSL = "com.mstdn.ca.proxmoxtool.allow_invalid_ssl"
+}
+
 final class KeychainManager {
     static let shared = KeychainManager()
     private init() {}
@@ -52,3 +57,15 @@ final class KeychainManager {
 }
 
 extension KeychainKey: CaseIterable {}
+
+// MARK: - UserDefaults Extension
+
+extension UserDefaults {
+    func set(_ value: Bool, for key: UserDefaultsKey) {
+        set(value, forKey: key.rawValue)
+    }
+    
+    func bool(for key: UserDefaultsKey) -> Bool {
+        return bool(forKey: key.rawValue)
+    }
+}

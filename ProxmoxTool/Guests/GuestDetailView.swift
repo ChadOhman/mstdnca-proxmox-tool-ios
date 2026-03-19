@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct GuestDetailView: View {
-    let guestId: String
+    let guestId: StringOrInt
     @EnvironmentObject var session: SessionManager
     @StateObject private var viewModel = GuestDetailViewModel()
 
@@ -153,7 +153,7 @@ final class GuestDetailViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
 
-    func load(id: String) async {
+    func load(id: StringOrInt) async {
         isLoading = true
         if guest != nil { errorMessage = nil }
         do {
@@ -165,7 +165,7 @@ final class GuestDetailViewModel: ObservableObject {
         isLoading = false
     }
 
-    func performPowerAction(id: String, action: PowerAction) async {
+    func performPowerAction(id: StringOrInt, action: PowerAction) async {
         do {
             try await APIClient.shared.requestVoid(
                 .guestPower(id: id),

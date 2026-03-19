@@ -34,7 +34,7 @@ final class GuestsViewModel: ObservableObject {
         isLoading = false
     }
 
-    func sendPowerAction(guestId: String, action: PowerAction) async {
+    func sendPowerAction(guestId: StringOrInt, action: PowerAction) async {
         do {
             try await APIClient.shared.requestVoid(
                 .guestPower(id: guestId),

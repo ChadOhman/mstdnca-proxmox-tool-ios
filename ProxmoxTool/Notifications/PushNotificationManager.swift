@@ -43,7 +43,7 @@ final class PushNotificationManager: NSObject {
                 body: request
             )
             // Persist webhook ID for future deregistration
-            UserDefaults.standard.set(resp.data.id, forKey: webhookIdKey)
+            UserDefaults.standard.set(resp.data.id.value, forKey: webhookIdKey)
         } catch {
             // Push registration failure is non-fatal; will retry on next launch
         }
@@ -54,7 +54,7 @@ final class PushNotificationManager: NSObject {
     func deregister() async {
         guard let id = UserDefaults.standard.string(forKey: webhookIdKey) else { return }
         do {
-            try await APIClient.shared.requestVoid(.pushDelete(id: id))
+            try await APIClient.shared.requestVoid(.pushDelete(id: StringOrInt(id)))
             UserDefaults.standard.removeObject(forKey: webhookIdKey)
         } catch {
             // Non-fatal

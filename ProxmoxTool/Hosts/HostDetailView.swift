@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct HostDetailView: View {
-    let hostId: String
+    let hostId: StringOrInt
     @StateObject private var viewModel = HostDetailViewModel()
 
     var body: some View {

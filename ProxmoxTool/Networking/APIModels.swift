@@ -1,5 +1,52 @@
 import Foundation
 
+// MARK: - Flexible ID decoding
+
+/// Decodes a value that may be either a JSON string or number into a String.
+struct StringOrInt: Decodable, Hashable, CustomStringConvertible {
+    let value: String
+
+    var description: String { value }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let str = try? container.decode(String.self) {
+            value = str
+        } else if let int = try? container.decode(Int.self) {
+            value = String(int)
+        } else {
+            throw DecodingError.typeMismatch(
+                String.self,
+                .init(codingPath: decoder.codingPath,
+                      debugDescription: "Expected String or Int for ID field")
+            )
+        }
+    }
+
+    init(_ string: String) {
+        value = string
+    }
+}
+
+// MARK: - Flexible tag decoding
+
+/// Decodes a tag that may be either a plain string or an object with a "name" field.
+struct FlexibleTag: Decodable {
+    let name: String
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let str = try? container.decode(String.self) {
+            name = str
+        } else {
+            // Decode as object with a "name" field
+            struct TagObject: Decodable { let name: String }
+            let obj = try TagObject(from: decoder)
+            name = obj.name
+        }
+    }
+}
+
 // MARK: - Generic API wrapper
 
 struct APIResponse<T: Decodable>: Decodable {
@@ -32,7 +79,7 @@ struct LoginRequest: Encodable {
 
 struct AuthTokens: Decodable {
     let accessToken: String
-    let refreshToken: String
+    let refreshToken: String?
 
     enum CodingKeys: String, CodingKey {
         case accessToken  = "access_token"
@@ -51,7 +98,7 @@ struct RefreshRequest: Encodable {
 // MARK: - User
 
 struct UserProfile: Decodable {
-    let id: String
+    let id: StringOrInt
     let username: String
     let displayName: String
     let role: UserRole
@@ -63,6 +110,17 @@ struct UserProfile: Decodable {
         case id, username, timezone, role, permissions
         case displayName  = "display_name"
         case allowedTags  = "allowed_tags"
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(StringOrInt.self, forKey: .id)
+        username = try container.decode(String.self, forKey: .username)
+        displayName = try container.decode(String.self, forKey: .displayName)
+        role = try container.decode(UserRole.self, forKey: .role)
+        timezone = try container.decode(String.self, forKey: .timezone)
+        permissions = try container.decode(UserPermissions.self, forKey: .permissions)
+        allowedTags = try container.decode([FlexibleTag].self, forKey: .allowedTags).map(\.name)
     }
 }
 
@@ -133,14 +191,40 @@ struct DashboardSummary: Decodable {
         case servicesRunning   = "services_running"
         case servicesFailed    = "services_failed"
     }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        totalHosts = try container.decode(Int.self, forKey: .totalHosts)
+        totalGuests = try container.decode(Int.self, forKey: .totalGuests)
+        totalUpdates = try container.decode(Int.self, forKey: .totalUpdates)
+        securityUpdates = try container.decode(Int.self, forKey: .securityUpdates)
+        rebootRequired = try container.decode(Int.self, forKey: .rebootRequired)
+        guestsRunning = try container.decode(Int.self, forKey: .guestsRunning)
+        guestsStopped = try container.decode(Int.self, forKey: .guestsStopped)
+        vms = try container.decode(Int.self, forKey: .vms)
+        containers = try container.decode(Int.self, forKey: .containers)
+        guestsUpToDate = try container.decode(Int.self, forKey: .guestsUpToDate)
+        guestsError = try container.decode(Int.self, forKey: .guestsError)
+        guestsNeverScanned = try container.decode(Int.self, forKey: .guestsNeverScanned)
+        totalServices = try container.decode(Int.self, forKey: .totalServices)
+        servicesRunning = try container.decode(Int.self, forKey: .servicesRunning)
+        servicesFailed = try container.decode(Int.self, forKey: .servicesFailed)
+        // Server sends 0/1 instead of true/false
+        if let boolValue = try? container.decode(Bool.self, forKey: .autoUpdateEnabled) {
+            autoUpdateEnabled = boolValue
+        } else {
+            let intValue = try container.decode(Int.self, forKey: .autoUpdateEnabled)
+            autoUpdateEnabled = intValue != 0
+        }
+    }
 }
 
 struct DashboardAlert: Decodable, Identifiable {
-    let id: String
+    let id: StringOrInt
     let type: String
     let message: String
     let severity: String
-    let guestId: String?
+    let guestId: StringOrInt?
 
     enum CodingKeys: String, CodingKey {
         case id, type, message, severity
@@ -151,9 +235,9 @@ struct DashboardAlert: Decodable, Identifiable {
 // MARK: - Guests
 
 struct GuestListItem: Decodable, Identifiable {
-    let id: String
+    let id: StringOrInt
     let name: String
-    let vmid: String
+    let vmid: StringOrInt
     let guestType: GuestType
     let ipAddress: String?
     let powerState: PowerState
@@ -172,12 +256,27 @@ struct GuestListItem: Decodable, Identifiable {
         case securityUpdates = "security_updates"
         case rebootRequired  = "reboot_required"
     }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(StringOrInt.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        vmid = try container.decode(StringOrInt.self, forKey: .vmid)
+        guestType = try container.decode(GuestType.self, forKey: .guestType)
+        ipAddress = try container.decodeIfPresent(String.self, forKey: .ipAddress)
+        powerState = try container.decode(PowerState.self, forKey: .powerState)
+        status = try container.decode(String.self, forKey: .status)
+        pendingUpdates = try container.decodeIfPresent(Int.self, forKey: .pendingUpdates) ?? 0
+        securityUpdates = try container.decodeIfPresent(Int.self, forKey: .securityUpdates) ?? 0
+        rebootRequired = try container.decodeIfPresent(Bool.self, forKey: .rebootRequired) ?? false
+        tags = (try container.decodeIfPresent([FlexibleTag].self, forKey: .tags) ?? []).map(\.name)
+    }
 }
 
 struct GuestDetail: Decodable, Identifiable {
-    let id: String
+    let id: StringOrInt
     let name: String
-    let vmid: String
+    let vmid: StringOrInt
     let guestType: GuestType
     let ipAddress: String?
     let powerState: PowerState
@@ -197,10 +296,26 @@ struct GuestDetail: Decodable, Identifiable {
         case securityUpdates = "security_updates"
         case rebootRequired  = "reboot_required"
     }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(StringOrInt.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        vmid = try container.decode(StringOrInt.self, forKey: .vmid)
+        guestType = try container.decode(GuestType.self, forKey: .guestType)
+        ipAddress = try container.decodeIfPresent(String.self, forKey: .ipAddress)
+        powerState = try container.decode(PowerState.self, forKey: .powerState)
+        status = try container.decode(String.self, forKey: .status)
+        pendingUpdates = try container.decodeIfPresent(Int.self, forKey: .pendingUpdates) ?? 0
+        securityUpdates = try container.decodeIfPresent(Int.self, forKey: .securityUpdates) ?? 0
+        rebootRequired = try container.decodeIfPresent(Bool.self, forKey: .rebootRequired) ?? false
+        tags = (try container.decodeIfPresent([FlexibleTag].self, forKey: .tags) ?? []).map(\.name)
+        services = try container.decodeIfPresent([GuestService].self, forKey: .services) ?? []
+    }
 }
 
 struct GuestService: Decodable, Identifiable {
-    let id: String
+    let id: StringOrInt
     let name: String
     let status: ServiceStatus
     let description: String?
@@ -221,7 +336,7 @@ enum GuestType: String, Decodable {
 enum PowerState: String, Decodable {
     case running = "running"
     case stopped = "stopped"
-    case unknown
+    case unknown = "unknown"
 
     init(from decoder: Decoder) throws {
         let raw = try decoder.singleValueContainer().decode(String.self)
@@ -232,7 +347,7 @@ enum PowerState: String, Decodable {
 enum ServiceStatus: String, Decodable {
     case running = "running"
     case failed  = "failed"
-    case unknown
+    case unknown = "unknown"
 
     init(from decoder: Decoder) throws {
         let raw = try decoder.singleValueContainer().decode(String.self)
@@ -246,7 +361,7 @@ struct PowerActionRequest: Encodable {
     let action: PowerAction
 }
 
-enum PowerAction: String, CaseIterable {
+enum PowerAction: String, CaseIterable, Encodable {
     case start    = "start"
     case shutdown = "shutdown"
     case stop     = "stop"
@@ -267,7 +382,7 @@ enum PowerAction: String, CaseIterable {
 // MARK: - Hosts
 
 struct HostListItem: Decodable, Identifiable {
-    let id: String
+    let id: StringOrInt
     let name: String
     let status: String
     let totalGuests: Int
@@ -281,7 +396,7 @@ struct HostListItem: Decodable, Identifiable {
 }
 
 struct HostDetail: Decodable, Identifiable {
-    let id: String
+    let id: StringOrInt
     let name: String
     let status: String
     let totalGuests: Int
@@ -303,21 +418,22 @@ struct HostDetail: Decodable, Identifiable {
 // MARK: - Services
 
 struct ServiceGroup: Decodable, Identifiable {
-    let id: String
     let guestName: String
-    let guestId: String
+    let guestId: StringOrInt
     let services: [ServiceItem]
+    
+    var id: StringOrInt { guestId }
 
     enum CodingKeys: String, CodingKey {
         case services
         case guestName = "guest_name"
         case guestId   = "guest_id"
-        case id        = "guest_id"
+        // id is computed from guestId, so no CodingKey needed
     }
 }
 
 struct ServiceItem: Decodable, Identifiable {
-    let id: String
+    let id: StringOrInt
     let name: String
     let status: ServiceStatus
     let description: String?
@@ -326,7 +442,7 @@ struct ServiceItem: Decodable, Identifiable {
 // MARK: - Push notifications
 
 struct PushWebhook: Decodable, Identifiable {
-    let id: String
+    let id: StringOrInt
     let url: String
     let platform: String
     let events: [String]

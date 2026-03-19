@@ -7,67 +7,67 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AA000001 /* ProxmoxToolApp.swift in Sources */          = {isa = PBXBuildFile; fileRef = AA000101 /* ProxmoxToolApp.swift */; };
-		AA000002 /* ContentView.swift in Sources */             = {isa = PBXBuildFile; fileRef = AA000102 /* ContentView.swift */; };
-		AA000003 /* Assets.xcassets in Resources */             = {isa = PBXBuildFile; fileRef = AA000103 /* Assets.xcassets */; };
-		AA000004 /* APIModels.swift in Sources */               = {isa = PBXBuildFile; fileRef = AA000104 /* APIModels.swift */; };
-		AA000005 /* Endpoints.swift in Sources */               = {isa = PBXBuildFile; fileRef = AA000105 /* Endpoints.swift */; };
-		AA000006 /* APIClient.swift in Sources */               = {isa = PBXBuildFile; fileRef = AA000106 /* APIClient.swift */; };
-		AA000007 /* KeychainManager.swift in Sources */         = {isa = PBXBuildFile; fileRef = AA000107 /* KeychainManager.swift */; };
-		AA000008 /* BiometricManager.swift in Sources */        = {isa = PBXBuildFile; fileRef = AA000108 /* BiometricManager.swift */; };
-		AA000009 /* AuthViewModel.swift in Sources */           = {isa = PBXBuildFile; fileRef = AA000109 /* AuthViewModel.swift */; };
-		AA000010 /* LoginView.swift in Sources */               = {isa = PBXBuildFile; fileRef = AA000110 /* LoginView.swift */; };
-		AA000011 /* SessionManager.swift in Sources */          = {isa = PBXBuildFile; fileRef = AA000111 /* SessionManager.swift */; };
-		AA000012 /* DashboardViewModel.swift in Sources */      = {isa = PBXBuildFile; fileRef = AA000112 /* DashboardViewModel.swift */; };
-		AA000013 /* DashboardView.swift in Sources */           = {isa = PBXBuildFile; fileRef = AA000113 /* DashboardView.swift */; };
-		AA000014 /* GuestsViewModel.swift in Sources */         = {isa = PBXBuildFile; fileRef = AA000114 /* GuestsViewModel.swift */; };
-		AA000015 /* GuestsListView.swift in Sources */          = {isa = PBXBuildFile; fileRef = AA000115 /* GuestsListView.swift */; };
-		AA000016 /* GuestDetailView.swift in Sources */         = {isa = PBXBuildFile; fileRef = AA000116 /* GuestDetailView.swift */; };
-		AA000017 /* HostsViewModel.swift in Sources */          = {isa = PBXBuildFile; fileRef = AA000117 /* HostsViewModel.swift */; };
-		AA000018 /* HostsListView.swift in Sources */           = {isa = PBXBuildFile; fileRef = AA000118 /* HostsListView.swift */; };
-		AA000019 /* HostDetailView.swift in Sources */          = {isa = PBXBuildFile; fileRef = AA000119 /* HostDetailView.swift */; };
-		AA000020 /* ServicesViewModel.swift in Sources */       = {isa = PBXBuildFile; fileRef = AA000120 /* ServicesViewModel.swift */; };
-		AA000021 /* ServicesView.swift in Sources */            = {isa = PBXBuildFile; fileRef = AA000121 /* ServicesView.swift */; };
+		AA000001 /* ProxmoxToolApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000101 /* ProxmoxToolApp.swift */; };
+		AA000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000102 /* ContentView.swift */; };
+		AA000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000103 /* Assets.xcassets */; };
+		AA000004 /* APIModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000104 /* APIModels.swift */; };
+		AA000005 /* Endpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000105 /* Endpoints.swift */; };
+		AA000006 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000106 /* APIClient.swift */; };
+		AA000007 /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000107 /* KeychainManager.swift */; };
+		AA000008 /* BiometricManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000108 /* BiometricManager.swift */; };
+		AA000009 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000109 /* AuthViewModel.swift */; };
+		AA000010 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000110 /* LoginView.swift */; };
+		AA000011 /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000111 /* SessionManager.swift */; };
+		AA000012 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000112 /* DashboardViewModel.swift */; };
+		AA000013 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000113 /* DashboardView.swift */; };
+		AA000014 /* GuestsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000114 /* GuestsViewModel.swift */; };
+		AA000015 /* GuestsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000115 /* GuestsListView.swift */; };
+		AA000016 /* GuestDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000116 /* GuestDetailView.swift */; };
+		AA000017 /* HostsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000117 /* HostsViewModel.swift */; };
+		AA000018 /* HostsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000118 /* HostsListView.swift */; };
+		AA000019 /* HostDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000119 /* HostDetailView.swift */; };
+		AA000020 /* ServicesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000120 /* ServicesViewModel.swift */; };
+		AA000021 /* ServicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000121 /* ServicesView.swift */; };
 		AA000022 /* PushNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000122 /* PushNotificationManager.swift */; };
-		AA000023 /* NotificationHandler.swift in Sources */     = {isa = PBXBuildFile; fileRef = AA000123 /* NotificationHandler.swift */; };
-		AA000024 /* StatCard.swift in Sources */                = {isa = PBXBuildFile; fileRef = AA000124 /* StatCard.swift */; };
-		AA000025 /* StatusBadge.swift in Sources */             = {isa = PBXBuildFile; fileRef = AA000125 /* StatusBadge.swift */; };
-		AA000026 /* PowerActionSheet.swift in Sources */        = {isa = PBXBuildFile; fileRef = AA000126 /* PowerActionSheet.swift */; };
-		AA000027 /* MainAppView.swift in Sources */             = {isa = PBXBuildFile; fileRef = AA000127 /* MainAppView.swift */; };
-		AA000028 /* BiometricLockView.swift in Sources */       = {isa = PBXBuildFile; fileRef = AA000128 /* BiometricLockView.swift */; };
+		AA000023 /* NotificationHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000123 /* NotificationHandler.swift */; };
+		AA000024 /* StatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000124 /* StatCard.swift */; };
+		AA000025 /* StatusBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000125 /* StatusBadge.swift */; };
+		AA000026 /* PowerActionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000126 /* PowerActionSheet.swift */; };
+		AA000027 /* MainAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000127 /* MainAppView.swift */; };
+		AA000028 /* BiometricLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000128 /* BiometricLockView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		AA000091 /* ProxmoxTool.app */                          = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProxmoxTool.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA000101 /* ProxmoxToolApp.swift */                     = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxmoxToolApp.swift; sourceTree = "<group>"; };
-		AA000102 /* ContentView.swift */                        = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		AA000103 /* Assets.xcassets */                          = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AA000104 /* APIModels.swift */                          = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIModels.swift; sourceTree = "<group>"; };
-		AA000105 /* Endpoints.swift */                          = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Endpoints.swift; sourceTree = "<group>"; };
-		AA000106 /* APIClient.swift */                          = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
-		AA000107 /* KeychainManager.swift */                    = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
-		AA000108 /* BiometricManager.swift */                   = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricManager.swift; sourceTree = "<group>"; };
-		AA000109 /* AuthViewModel.swift */                      = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
-		AA000110 /* LoginView.swift */                          = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
-		AA000111 /* SessionManager.swift */                     = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionManager.swift; sourceTree = "<group>"; };
-		AA000112 /* DashboardViewModel.swift */                 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
-		AA000113 /* DashboardView.swift */                      = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
-		AA000114 /* GuestsViewModel.swift */                    = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuestsViewModel.swift; sourceTree = "<group>"; };
-		AA000115 /* GuestsListView.swift */                     = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuestsListView.swift; sourceTree = "<group>"; };
-		AA000116 /* GuestDetailView.swift */                    = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuestDetailView.swift; sourceTree = "<group>"; };
-		AA000117 /* HostsViewModel.swift */                     = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostsViewModel.swift; sourceTree = "<group>"; };
-		AA000118 /* HostsListView.swift */                      = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostsListView.swift; sourceTree = "<group>"; };
-		AA000119 /* HostDetailView.swift */                     = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostDetailView.swift; sourceTree = "<group>"; };
-		AA000120 /* ServicesViewModel.swift */                  = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesViewModel.swift; sourceTree = "<group>"; };
-		AA000121 /* ServicesView.swift */                       = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesView.swift; sourceTree = "<group>"; };
-		AA000122 /* PushNotificationManager.swift */            = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushNotificationManager.swift; sourceTree = "<group>"; };
-		AA000123 /* NotificationHandler.swift */                = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationHandler.swift; sourceTree = "<group>"; };
-		AA000124 /* StatCard.swift */                           = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCard.swift; sourceTree = "<group>"; };
-		AA000125 /* StatusBadge.swift */                        = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadge.swift; sourceTree = "<group>"; };
-		AA000126 /* PowerActionSheet.swift */                   = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerActionSheet.swift; sourceTree = "<group>"; };
-		AA000127 /* MainAppView.swift */                        = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainAppView.swift; sourceTree = "<group>"; };
-		AA000128 /* BiometricLockView.swift */                  = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricLockView.swift; sourceTree = "<group>"; };
-		AA000129 /* ProxmoxTool.entitlements */                 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ProxmoxTool.entitlements; sourceTree = "<group>"; };
+		AA000091 /* ProxmoxTool.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProxmoxTool.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000101 /* ProxmoxToolApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxmoxToolApp.swift; sourceTree = "<group>"; };
+		AA000102 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AA000103 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA000104 /* APIModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIModels.swift; sourceTree = "<group>"; };
+		AA000105 /* Endpoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Endpoints.swift; sourceTree = "<group>"; };
+		AA000106 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		AA000107 /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
+		AA000108 /* BiometricManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricManager.swift; sourceTree = "<group>"; };
+		AA000109 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		AA000110 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		AA000111 /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionManager.swift; sourceTree = "<group>"; };
+		AA000112 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		AA000113 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		AA000114 /* GuestsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuestsViewModel.swift; sourceTree = "<group>"; };
+		AA000115 /* GuestsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuestsListView.swift; sourceTree = "<group>"; };
+		AA000116 /* GuestDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuestDetailView.swift; sourceTree = "<group>"; };
+		AA000117 /* HostsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostsViewModel.swift; sourceTree = "<group>"; };
+		AA000118 /* HostsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostsListView.swift; sourceTree = "<group>"; };
+		AA000119 /* HostDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostDetailView.swift; sourceTree = "<group>"; };
+		AA000120 /* ServicesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesViewModel.swift; sourceTree = "<group>"; };
+		AA000121 /* ServicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesView.swift; sourceTree = "<group>"; };
+		AA000122 /* PushNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushNotificationManager.swift; sourceTree = "<group>"; };
+		AA000123 /* NotificationHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationHandler.swift; sourceTree = "<group>"; };
+		AA000124 /* StatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCard.swift; sourceTree = "<group>"; };
+		AA000125 /* StatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadge.swift; sourceTree = "<group>"; };
+		AA000126 /* PowerActionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerActionSheet.swift; sourceTree = "<group>"; };
+		AA000127 /* MainAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainAppView.swift; sourceTree = "<group>"; };
+		AA000128 /* BiometricLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricLockView.swift; sourceTree = "<group>"; };
+		AA000129 /* ProxmoxTool.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ProxmoxTool.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -442,16 +442,17 @@
 				CODE_SIGN_ENTITLEMENTS = ProxmoxTool/ProxmoxTool.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = MS4XSABPXD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Proxmox Tool";
+				INFOPLIST_KEY_CFBundleDisplayName = "MCAT Tool";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "ProxmoxTool uses Face ID to protect access to your server.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -463,6 +464,7 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -477,16 +479,17 @@
 				CODE_SIGN_ENTITLEMENTS = ProxmoxTool/ProxmoxTool.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = MS4XSABPXD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Proxmox Tool";
+				INFOPLIST_KEY_CFBundleDisplayName = "MCAT Tool";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "ProxmoxTool uses Face ID to protect access to your server.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -498,6 +501,7 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

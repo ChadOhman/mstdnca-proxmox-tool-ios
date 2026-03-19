@@ -5,8 +5,14 @@ final class AuthViewModel: ObservableObject {
     @Published var serverURL = ""
     @Published var username = ""
     @Published var password = ""
+    @Published var allowInvalidSSL = false
     @Published var isLoading = false
     @Published var errorMessage: String?
+    
+    init() {
+        // Load SSL bypass setting from UserDefaults
+        allowInvalidSSL = UserDefaults.standard.bool(for: .allowInvalidSSL)
+    }
 
     func login() async {
         guard !serverURL.isEmpty, !username.isEmpty, !password.isEmpty else { return }
@@ -14,10 +20,24 @@ final class AuthViewModel: ObservableObject {
         isLoading = true
         errorMessage = nil
 
-        // Normalise URL
+        // Save SSL bypass setting
+        UserDefaults.standard.set(allowInvalidSSL, for: .allowInvalidSSL)
+        APIClient.shared.allowsInvalidSSLCertificates = allowInvalidSSL
+
+        // Normalise URL - use HTTP if SSL bypass is enabled
         var url = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
         if !url.hasPrefix("http://") && !url.hasPrefix("https://") {
-            url = "https://" + url
+            if allowInvalidSSL {
+                url = "http://" + url
+                print("🔓 SSL bypass enabled, using HTTP instead of HTTPS")
+            } else {
+                url = "https://" + url
+                print("🔒 SSL bypass disabled, using HTTPS")
+            }
+        } else if allowInvalidSSL && url.hasPrefix("https://") {
+            // Convert HTTPS to HTTP when SSL bypass is enabled
+            url = url.replacingOccurrences(of: "https://", with: "http://")
+            print("🔓 SSL bypass enabled, converted HTTPS to HTTP")
         }
         if url.hasSuffix("/") { url = String(url.dropLast()) }
 

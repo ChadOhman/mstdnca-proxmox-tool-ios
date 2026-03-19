@@ -20,8 +20,7 @@ final class SessionManager: ObservableObject {
     }
 
     var hasTokens: Bool {
-        KeychainManager.shared.read(key: .accessToken) != nil &&
-        KeychainManager.shared.read(key: .refreshToken) != nil
+        KeychainManager.shared.read(key: .accessToken) != nil
     }
 
     private init() {}
@@ -29,6 +28,10 @@ final class SessionManager: ObservableObject {
     // MARK: - App lifecycle
 
     func onAppLaunch() {
+        // Load SSL bypass setting and apply to APIClient
+        let allowInvalidSSL = UserDefaults.standard.bool(for: .allowInvalidSSL)
+        APIClient.shared.allowsInvalidSSLCertificates = allowInvalidSSL
+        
         if hasTokens {
             authState = .locked
             Task { await unlock() }
@@ -46,8 +49,10 @@ final class SessionManager: ObservableObject {
     // MARK: - Auth actions
 
     func storeTokens(_ tokens: AuthTokens, serverURL: String) {
-        KeychainManager.shared.save(key: .accessToken,  value: tokens.accessToken)
-        KeychainManager.shared.save(key: .refreshToken, value: tokens.refreshToken)
+        KeychainManager.shared.save(key: .accessToken, value: tokens.accessToken)
+        if let refreshToken = tokens.refreshToken {
+            KeychainManager.shared.save(key: .refreshToken, value: refreshToken)
+        }
         self.serverURL = serverURL
     }
 

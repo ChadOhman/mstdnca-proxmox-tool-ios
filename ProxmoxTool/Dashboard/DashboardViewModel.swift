@@ -34,10 +34,11 @@ final class DashboardViewModel: ObservableObject {
 
     private func fetchAlerts() async {
         do {
-            let resp: APIListResponse<DashboardAlert> = try await APIClient.shared.request(.dashboardAlerts)
+            let resp: APIResponse<[DashboardAlert]> = try await APIClient.shared.request(.dashboardAlerts)
             alerts = resp.data
         } catch {
-            // Alerts failing silently is acceptable
+            // Server may return a non-array for data when there are no alerts
+            alerts = []
         }
     }
 }

@@ -25,7 +25,7 @@ final class HostDetailViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
 
-    func load(id: String) async {
+    func load(id: StringOrInt) async {
         isLoading = true
         if host != nil { errorMessage = nil }
         do {
